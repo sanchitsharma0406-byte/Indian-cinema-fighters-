@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090c16">
+<title>Indian Cinema Fighters — 3D Prototype</title>
+<style>
+:root{--safeB:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b14;color:#fff;font-family:system-ui,Segoe UI,Arial;overscroll-behavior:none}body{position:fixed;inset:0}.game{position:fixed;inset:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:linear-gradient(#111a32,#252342 60%,#111522);touch-action:none}#scene{position:absolute;inset:0;width:100%;height:100%;display:block}.hud{position:absolute;z-index:3;top:max(9px,env(safe-area-inset-top));left:3%;right:3%;display:flex;align-items:center;gap:10px;pointer-events:none}.fighter{width:43%;min-width:0}.fighter.right{text-align:right}.name{font-weight:950;letter-spacing:.6px;font-size:clamp(10px,2.1vw,17px);text-shadow:0 2px 4px #000}.bar{height:clamp(9px,1.8vh,15px);background:#34364b;border:1px solid #e1dce5;border-radius:20px;overflow:hidden;margin-top:4px}.fill{height:100%;width:100%;background:linear-gradient(90deg,#41e0a0,#c4f56a);transition:width .15s}.right .fill{margin-left:auto;background:linear-gradient(90deg,#ffb15d,#ff4f76)}.vs{font-weight:1000;color:#ffd66b;font-size:clamp(15px,3vw,26px);text-shadow:0 2px #000}.timer{position:absolute;z-index:3;top:clamp(43px,7vh,66px);left:50%;transform:translateX(-50%);font-size:clamp(17px,3vw,26px);font-weight:1000;text-shadow:0 2px 5px #000}.caption{position:absolute;z-index:3;top:clamp(72px,12vh,105px);left:0;width:100%;text-align:center;font-weight:1000;font-size:clamp(12px,2vw,20px);letter-spacing:1.5px;color:#ffe1a1;text-shadow:0 3px 5px #000;pointer-events:none}.controls{position:absolute;z-index:4;left:3%;right:3%;bottom:calc(9px + var(--safeB));display:flex;justify-content:space-between;align-items:end;pointer-events:none}.pad,.actions{display:flex;gap:clamp(5px,1.4vw,10px);pointer-events:auto}.key{width:clamp(39px,8.2vw,64px);height:clamp(39px,8.2vw,64px);border-radius:13px;border:1px solid #8589a8;background:#202943ed;color:#fff;font-size:clamp(11px,1.8vw,16px);font-weight:900;box-shadow:0 3px 0 #080b14;touch-action:none;user-select:none;-webkit-user-select:none}.key:active{transform:translateY(2px);background:#4a5278}.key.attack{background:#8c2c43ed;border-color:#ff9a9a}.key.special{background:#9a6a20ed;border-color:#ffdb87}.overlay{position:absolute;z-index:8;inset:0;display:grid;place-items:center;background:#070a13eF;padding:14px;text-align:center;overflow:auto}.panel{width:min(520px,94vw);max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(16px,3vh,25px);border:1px solid #666b91;border-radius:20px;background:linear-gradient(145deg,#242b49,#111522);box-shadow:0 18px 60px #0009}.logo{font-size:clamp(22px,5vw,40px);line-height:1;font-weight:1000;letter-spacing:1px;color:#ffd16c;text-shadow:0 3px #7e3f2d}.sub{color:#c7cbe0;margin:10px 0 15px;font-size:13px}.teams{display:flex;gap:10px;margin:12px 0}.team{flex:1;padding:11px 7px;border:1px solid #626987;border-radius:12px;background:#171d31;color:#fff;font-weight:800}.team.selected{outline:2px solid #ffd16c;background:#34304a}.primary{border:0;border-radius:12px;background:linear-gradient(90deg,#ffbd59,#ff7959);padding:12px 26px;color:#17101a;font-weight:1000;font-size:16px}.hint{font-size:11px;color:#b5bad0;line-height:1.45;margin:10px 0}.hidden{display:none!important}.loading{font-size:12px;color:#ffe1a1;margin-top:10px}@media(orientation:portrait){.caption{top:clamp(67px,11vh,92px)}.controls{left:2%;right:2%}.key{width:clamp(37px,10vw,54px);height:clamp(37px,10vw,54px);border-radius:11px}.pad,.actions{gap:5px}.hud{left:2%;right:2%}}
+</style>
+</head>
+<body>
+<div class="game" id="game">
+ <canvas id="scene"></canvas>
+ <div class="hud"><div class="fighter"><div class="name" id="pname">BOLLYWOOD WARRIOR</div><div class="bar"><div class="fill" id="php"></div></div></div><div class="vs">VS</div><div class="fighter right"><div class="name" id="ename">TOLLYWOOD RIVAL</div><div class="bar"><div class="fill" id="ehp"></div></div></div></div>
+ <div class="timer" id="timer">99</div><div class="caption" id="caption">ROUND 1 · FIGHT!</div>
+ <div class="controls"><div class="pad"><button class="key" data-key="left">◀</button><button class="key" data-key="right">▶</button><button class="key" data-key="jump">▲</button></div><div class="actions"><button class="key attack" data-key="punch">PUNCH</button><button class="key attack" data-key="kick">KICK</button><button class="key special" data-key="special">SPECIAL</button></div></div>
+ <div class="overlay" id="menu"><div class="panel"><div class="logo">INDIAN CINEMA<br>FIGHTERS</div><div class="sub">3D fighting arena prototype</div><div class="teams"><button class="team selected" id="bolly">BOLLYWOOD<br><small>Warrior</small></button><button class="team" id="tolly">TOLLYWOOD<br><small>Champion</small></button></div><p class="hint">Choose your fighter, then take on the rival. Original stylized 3D characters.</p><button class="primary" id="start">START FIGHT</button><p class="hint">Mobile: use the on-screen controls. PC: A/D move · W jump · J punch · K kick · L special.</p><div class="loading" id="loading">Loading 3D arena…</div></div></div>
+ <div class="overlay hidden" id="end"><div class="panel"><div class="logo" id="result">YOU WIN!</div><div class="sub" id="resultSub">The crowd goes wild.</div><button class="primary" id="again">FIGHT AGAIN</button></div></div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $=id=>document.getElementById(id);const canvas=$('scene');
+let renderer,scene,camera,player,enemy,clock,active=false,hp=100,ehp=100,time=99,chosen='BOLLYWOOD',loopId=0,tickId=0,aiId=0,lock=false;
+let keys={left:false,right:false};
+const mat=(color,roughness=.78,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+function limb(parent,name,geo,material,pos){const m=new THREE.Mesh(geo,material);m.name=name;m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function makeFighter(primary,skin,hair,accent){
+ const root=new THREE.Group();const body=new THREE.Group();root.add(body);
+ const cloth=mat(primary),skinM=mat(skin),hairM=mat(hair),dark=mat('#20243a'),trim=mat(accent,.5,.15),shoe=mat('#171923');
+ limb(body,'torso',new THREE.CapsuleGeometry(.36,.68,5,10),cloth,[0,1.55,0]);
+ limb(body,'belt',new THREE.CylinderGeometry(.37,.37,.13,12),trim,[0,1.18,0]);
+ limb(body,'neck',new THREE.CylinderGeometry(.12,.14,.2,10),skinM,[0,2.08,0]);
+ limb(body,'head',new THREE.SphereGeometry(.27,16,12),skinM,[0,2.42,0]);
+ const hairCap=limb(body,'hair',new THREE.SphereGeometry(.275,16,8,0,Math.PI*2,0,Math.PI*.55),hairM,[0,2.49,-.015]);
+ limb(body,'nose',new THREE.ConeGeometry(.055,.13,8),skinM,[0,2.39,.27]).rotation.x=Math.PI/2;
+ for(const side of [-1,1]){
+  limb(body,'eye',new THREE.SphereGeometry(.025,8,8),mat('#17131a'),[side*.105,2.45,.235]);
+  const upper=limb(body,'upperArm',new THREE.CapsuleGeometry(.105,.38,4,8),cloth,[side*.48,1.78,0]);upper.rotation.z=side*-.18;
+  const fore=limb(body,'foreArm',new THREE.CapsuleGeometry(.085,.34,4,8),skinM,[side*.56,1.38,.04]);fore.rotation.z=side*.16;
+  limb(body,'glove',new THREE.SphereGeometry(.13,10,8),trim,[side*.59,1.12,.08]);
+  const thigh=limb(body,'thigh',new THREE.CapsuleGeometry(.15,.42,4,8),dark,[side*.19,.78,0]);
+  limb(body,'shin',new THREE.CapsuleGeometry(.105,.43,4,8),cloth,[side*.2,.32,.02]);
+  limb(body,'boot',new THREE.BoxGeometry(.25,.14,.42),shoe,[side*.2,.08,.1]);
+ }
+ const sash=limb(body,'chestMark',new THREE.BoxGeometry(.12,.68,.025),trim,[.05,1.62,.355]);sash.rotation.z=-.25;
+ root.userData={body,arms:body.children.filter(o=>o.name==='upperArm'||o.name==='foreArm'),legs:body.children.filter(o=>o.name==='thigh'||o.name==='shin'),baseY:0,attack:0,jump:0,hit:0};
+ root.scale.setScalar(1);return root;
+}
+function init3D(){
+ scene=new THREE.Scene();scene.background=new THREE.Color('#10172b');scene.fog=new THREE.Fog('#171b31',13,34);
+ camera=new THREE.PerspectiveCamera(39,1,.1,100);camera.position.set(0,6.3,13.8);camera.lookAt(0,1.2,0);
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene.add(new THREE.HemisphereLight('#b8d5ff','#34223b',2));const key=new THREE.DirectionalLight('#ffe0ad',3.2);key.position.set(-4,9,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);const rim=new THREE.PointLight('#6d7cff',32,18);rim.position.set(4,4,-4);scene.add(rim);
+ const floor=new THREE.Mesh(new THREE.CylinderGeometry(8.5,9,0.35,64),mat('#34314a'));floor.position.y=-.2;floor.receiveShadow=true;scene.add(floor);
+ const disk=new THREE.Mesh(new THREE.CylinderGeometry(6.8,6.8,.04,64),mat('#54445c'));disk.position.y=-.005;scene.add(disk);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(6.65,.055,8,80),mat('#e5ae63',.4,.35));ring.rotation.x=Math.PI/2;ring.position.y=.04;scene.add(ring);
+ for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const post=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,3.2,8),mat(i%2?'#414d78':'#8d4e45'));post.position.set(Math.cos(a)*8.1,1.45,Math.sin(a)*8.1);post.castShadow=true;scene.add(post);}
+ for(let i=0;i<34;i++){const a=(i/34)*Math.PI*2;const x=Math.cos(a)*10.2,z=Math.sin(a)*10.2;const light=new THREE.Mesh(new THREE.SphereGeometry(.11,8,8),new THREE.MeshBasicMaterial({color:i%2?'#ffca78':'#8aa7ff'}));light.position.set(x,2.3,z);scene.add(light);}
+ player=makeFighter('#c94e39','#bd815f','#171321','#f2b65e');enemy=makeFighter('#347aaf','#9e654b','#171321','#9bd5ff');player.position.set(-2.8,0,.3);enemy.position.set(2.8,0,-.3);enemy.rotation.y=Math.PI;scene.add(player,enemy);
+ clock=new THREE.Clock();resize();window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,180));$('loading').textContent='3D arena ready';animate();
+}
+function resize(){if(!renderer||!camera)return;const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(0,h>w?7.3:6.1,h>w?17:13.8);camera.lookAt(0,1.15,0);camera.updateProjectionMatrix()}
+function animate(){requestAnimationFrame(animate);if(!renderer)return;const t=clock.getElapsedTime();[player,enemy].forEach((f,i)=>{if(!f)return;const u=f.userData;u.body.position.y=u.jump>0?Math.sin(u.jump*Math.PI)*1.15:0;u.body.rotation.z=u.attack>0?Math.sin(u.attack*Math.PI)*-.35:0;u.arms.forEach((a,j)=>{const punch=u.attack>0&&j%2===0;a.rotation.z=(j%2?-.12:.12)+(punch?-.95*Math.sin(u.attack*Math.PI):Math.sin(t*3+i)*.035)});u.legs.forEach((l,j)=>{l.rotation.x=Math.sin(t*3+i*2)*.035});if(u.attack>0)u.attack=Math.max(0,u.attack-.045);if(u.jump>0)u.jump=Math.max(0,u.jump-.035);if(u.hit>0){u.hit-=.05;u.body.rotation.y=Math.sin(t*45)*.04}});renderer.render(scene,camera)}
+function bars(){$('php').style.width=hp+'%';$('ehp').style.width=ehp+'%'}
+function end(win){active=false;clearInterval(tickId);clearInterval(aiId);$('result').textContent=win?'YOU WIN!':'RIVAL WINS';$('resultSub').textContent=win?'A blockbuster finish!':'The rival takes this round. Try again!';$('end').classList.remove('hidden')}
+function setTeam(t){chosen=t;$('bolly').classList.toggle('selected',t==='BOLLYWOOD');$('tolly').classList.toggle('selected',t==='TOLLYWOOD');$('pname').textContent=t+' WARRIOR';$('ename').textContent=(t==='BOLLYWOOD'?'TOLLYWOOD':'BOLLYWOOD')+' RIVAL';if(player&&enemy){const c=t==='BOLLYWOOD'?'#c94e39':'#347aaf',e=t==='BOLLYWOOD'?'#347aaf':'#c94e39';player.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.name==='torso')o.material.color.set(c)});enemy.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.name==='torso')o.material.color.set(e)})}}
+function start(){hp=ehp=100;time=99;bars();$('timer').textContent=time;player.position.set(-2.8,0,.3);enemy.position.set(2.8,0,-.3);player.rotation.y=0;enemy.rotation.y=Math.PI;active=true;$('caption').textContent='ROUND 1 · FIGHT!';$('menu').classList.add('hidden');$('end').classList.add('hidden');clearInterval(tickId);clearInterval(aiId);tickId=setInterval(()=>{if(!active)return;time--;$('timer').textContent=time;if(time<=0)end(hp>=ehp)},1000);aiId=setInterval(ai,620)}
+function move(dir){if(!active)return;player.position.x=THREE.MathUtils.clamp(player.position.x+dir*.42,-5.8,5.8);player.rotation.y=enemy.position.x>player.position.x?0:Math.PI;if(Math.abs(player.position.x-enemy.position.x)<2.15)hitEnemy(3)}
+function hitEnemy(dmg){if(!active||lock||Math.abs(player.position.x-enemy.position.x)>2.5)return;lock=true;ehp=Math.max(0,ehp-dmg);bars();enemy.userData.hit=.4;enemy.userData.body.position.x=.15;$('caption').textContent=dmg>=18?'SPECIAL HIT!':'NICE HIT!';setTimeout(()=>{lock=false;enemy.userData.body.position.x=0},220);if(ehp<=0)end(true)}
+function attack(type){if(!active)return;const dmg=type==='special'?23:type==='kick'?14:9;player.userData.attack=1;player.rotation.y=enemy.position.x>player.position.x?0:Math.PI;if(Math.abs(player.position.x-enemy.position.x)<2.7)hitEnemy(dmg);else $('caption').textContent='MOVE CLOSER!'}
+function ai(){if(!active)return;const d=enemy.position.x-player.position.x;if(Math.abs(d)>1.8){enemy.position.x-=Math.sign(d)*.23;enemy.rotation.y=d>0?Math.PI:0}else{hp=Math.max(0,hp-(Math.random()<.55?5:0));bars();enemy.userData.attack=1;if(hp<=0)end(false)}}
+function act(k){if(!active)return;if(k==='left')move(-1);if(k==='right')move(1);if(k==='jump'&&player.userData.jump<=0)player.userData.jump=1;if(k==='punch')attack('punch');if(k==='kick')attack('kick');if(k==='special')attack('special')}
+document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();act(k)})});document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')act('left');if(k==='d'||k==='arrowright')act('right');if(k==='w'||k==='arrowup')act('jump');if(k==='j')act('punch');if(k==='k')act('kick');if(k==='l')act('special')});$('bolly').onclick=()=>setTeam('BOLLYWOOD');$('tolly').onclick=()=>setTeam('TOLLYWOOD');$('start').onclick=start;$('again').onclick=start;
+init3D();
+</script>
+</body></html>
